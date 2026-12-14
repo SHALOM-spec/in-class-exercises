@@ -1,0 +1,148 @@
+:root {
+  color-scheme: light;
+  --color-paper: #f7f3e9;
+  --color-ink: #302f28;
+  --color-forest: #3f5947;
+  --color-moss: #718268;
+  --color-clay: #b66b45;
+  --color-line: #d9d0bd;
+  --font-reading: "Sue Ellen Francisco", serif;
+  --font-interface: "Atkinson Hyperlegible", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-paper);
+  scroll-behavior: smooth;
+}
+
+body {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 6vw, 5rem);
+  color: var(--color-ink);
+  font-family: var(--font-interface);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+body > h1 {
+  max-width: 19ch;
+  margin: 1.5rem 0 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 4px solid var(--color-clay);
+  color: var(--color-forest);
+  font-family: var(--font-reading);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+body > h2 {
+  margin: 3.25rem 0 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-forest);
+  font-family: var(--font-reading);
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+body > h3,
+body > h4 {
+  margin: 2rem 0 0.5rem;
+  color: #67543b;
+  font-family: var(--font-reading);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+body > h3 {
+  font-size: 1.4rem;
+}
+
+body > h4 {
+  font-size: 1.2rem;
+}
+
+body > p,
+body > ul {
+  max-width: 72ch;
+}
+
+body > p {
+  margin: 0 0 1.25rem;
+}
+
+body > ul {
+  margin: 0 0 1.5rem;
+  padding-left: 1.5rem;
+}
+
+body li {
+  margin: 0.45rem 0;
+  padding-left: 0.25rem;
+}
+
+body li::marker {
+  color: var(--color-clay);
+}
+
+a {
+  color: #76512f;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-forest);
+}
+
+a:focus-visible {
+  border-radius: 2px;
+  outline: 3px solid var(--color-clay);
+  outline-offset: 3px;
+}
+
+strong {
+  color: var(--color-forest);
+}
+
+footer {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1.5rem, 6vw, 5rem);
+  border-top: 5px solid var(--color-clay);
+  background: var(--color-forest);
+  color: var(--color-paper);
+}
+
+footer p {
+  max-width: 72ch;
+  margin: 0;
+}
+
+@media (max-width: 40rem) {
+  body {
+    padding: 1.25rem;
+  }
+
+  body > h2 {
+    margin-top: 2.5rem;
+  }
+
+  footer {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
