@@ -1,22 +1,35 @@
 /*
-  Colour palette
-  Primary colour: #272AF5
-  Forest green: #3F5947
-  Warm cream: #F7F3E9
-  Clay accent: #B66B45
-  Text: #302F28
+  Dusty Toes palette:
+  Dark muted olive: #33382A
+  Light sage: #B3C2A1
+  Charcoal blue: #1F3441
+  Powder blue: #A2BCCB
+  Dark terracotta: #692F20
+  Light orange: #E79A79
+  Coffee brown: #36291D
+  Creamy linen: #EFE7DE
 */
+
+@font-face {
+  font-family: "Wait Notes";
+  src: url("fonts/WaitNotes.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
-  --color-primary: #272af5;
-  --color-paper: #f7f3e9;
-  --color-ink: #302f28;
-  --color-forest: #3f5947;
-  --color-moss: #718268;
-  --color-clay: #b66b45;
-  --color-line: #d9d0bd;
-  --font-reading: "Sue Ellen Francisco", serif;
+  --color-primary: #1f3441;
+  --color-paper: #efe7de;
+  --color-ink: #36291d;
+  --color-forest: #33382a;
+  --color-moss: #b3c2a1;
+  --color-powder-blue: #a2bccb;
+  --color-terracotta: #692f20;
+  --color-clay: #e79a79;
+  --color-line: rgb(51 56 42 / 22%);
+  --font-reading: "Wait Notes", serif;
   --font-interface: "Atkinson Hyperlegible", sans-serif;
 }
 
@@ -53,16 +66,72 @@ html {
 }
 
 body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
   max-width: 76rem;
   margin: 0 auto;
-  padding: clamp(1.5rem, 6vw, 5rem);
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem);
   color: var(--color-ink);
   font-family: var(--font-interface);
   font-size: 16px;
   line-height: 1.7;
 }
 
-body > .container > h1 {
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.site-brand {
+  flex: 0 0 auto;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-brand img {
+  width: clamp(9rem, 19vw, 13rem);
+  height: auto;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.5rem;
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  background: var(--color-powder-blue);
+  color: var(--color-forest);
+}
+
+.site-nav a:hover {
+  transform: translateY(-2px);
+}
+
+.site-main {
+  flex: 1;
+  padding-top: 1.25rem;
+}
+
+.site-main > .container > h1 {
   max-width: 19ch;
   margin: 1.5rem 0 1.25rem;
   padding-bottom: 1rem;
@@ -75,7 +144,7 @@ body > .container > h1 {
   line-height: 1.05;
 }
 
-body > h2 {
+.site-main > h2 {
   margin: 3.25rem 0 1rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--color-line);
@@ -86,50 +155,99 @@ body > h2 {
   line-height: 1.25;
 }
 
-body > h3,
-body > h4 {
+.site-main > h3,
+.site-main > h4 {
   margin: 2rem 0 0.5rem;
-  color: #67543b;
+  color: var(--color-terracotta);
   font-family: var(--font-reading);
   font-weight: 400;
   line-height: 1.35;
 }
 
-body > h3 {
+.site-main > h3 {
   font-size: 1.4rem;
 }
 
-body > h4 {
+.site-main > h4 {
   font-size: 1.2rem;
 }
 
-body > p,
-body > ul {
+.site-main > p,
+.site-main > ul {
   max-width: 72ch;
 }
 
-body > p {
+.site-main > p {
   margin: 0 0 1.25rem;
 }
 
-body > ul {
+.site-main > ul {
   margin: 0 0 1.5rem;
   padding-left: 1.5rem;
 }
 
-body li {
+.site-main li {
   margin: 0.45rem 0;
   padding-left: 0.25rem;
 }
 
-body li::marker {
+.site-main li::marker {
   color: var(--color-clay);
+}
+
+.home-intro > p:first-child {
+  color: var(--color-forest);
+  font-family: var(--font-reading);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.25;
+}
+
+.home-intro > p:last-child {
+  max-width: 72ch;
+}
+
+.home-page > figure.page-image {
+  max-width: none;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.home-page > figure.page-image img {
+  aspect-ratio: 16 / 7;
+  object-position: center 58%;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.home-card {
+  padding: 1.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background: rgb(179 194 161 / 28%);
+}
+
+.home-card h2.container {
+  max-width: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.65rem;
+}
+
+.home-card p {
+  max-width: none;
+  margin: 0;
 }
 
 a {
   color: var(--color-primary);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+  transition: color 180ms ease, background-color 180ms ease;
 }
 
 a:hover {
@@ -142,20 +260,30 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+button {
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgb(48 47 40 / 18%);
+}
+
 strong {
   color: var(--color-forest);
 }
 
-footer {
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: 1.5rem clamp(1.5rem, 6vw, 5rem);
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem);
+  border-radius: 0.75rem;
   border-top: 5px solid var(--color-clay);
   background: var(--color-forest);
   color: var(--color-paper);
 }
 
-footer p {
+.site-footer p {
   max-width: 72ch;
   margin: 0;
 }
@@ -165,17 +293,50 @@ footer p {
     padding: 1.25rem;
   }
 
-  body > h2 {
+  .site-nav {
+    margin-left: -0.45rem;
+  }
+
+  .site-nav a {
+    padding: 0.35rem 0.45rem;
+  }
+
+  .site-main > h2 {
     margin-top: 2.5rem;
   }
 
-  footer {
+  .home-card {
     padding: 1.25rem;
+  }
+
+  .site-footer {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 60rem) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .site-nav {
+    justify-content: flex-start;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  a,
+  button {
+    transition: none;
+  }
+
+  .site-nav a:hover,
+  button:hover {
+    transform: none;
   }
 }
