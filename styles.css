@@ -1,5 +1,15 @@
+/*
+  Colour palette
+  Primary colour: #272AF5
+  Forest green: #3F5947
+  Warm cream: #F7F3E9
+  Clay accent: #B66B45
+  Text: #302F28
+*/
+
 :root {
   color-scheme: light;
+  --color-primary: #272af5;
   --color-paper: #f7f3e9;
   --color-ink: #302f28;
   --color-forest: #3f5947;
@@ -39,7 +49,7 @@ body > .container > h1 {
   margin: 1.5rem 0 1.25rem;
   padding-bottom: 1rem;
   border-bottom: 4px solid var(--color-clay);
-  color: var(--color-forest);
+  color: var(--color-primary);
   font-family: var(--font-reading);
   font-size: clamp(3rem, 8vw, 5.5rem);
   font-weight: 400;
@@ -51,7 +61,7 @@ body > h2 {
   margin: 3.25rem 0 1rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--color-line);
-  color: var(--color-forest);
+  color: var(--color-primary);
   font-family: var(--font-reading);
   font-size: clamp(1.65rem, 4vw, 2.25rem);
   font-weight: 400;
@@ -99,7 +109,7 @@ body li::marker {
 }
 
 a {
-  color: #76512f;
+  color: var(--color-primary);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -110,7 +120,7 @@ a:hover {
 
 a:focus-visible {
   border-radius: 2px;
-  outline: 3px solid var(--color-clay);
+  outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
 
