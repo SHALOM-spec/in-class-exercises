@@ -29,6 +29,24 @@
   margin: 0 auto;
 }
 
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure.page-image {
+  max-width: 54rem;
+  margin: 2rem auto;
+}
+
+figure.page-image img {
+  aspect-ratio: 3 / 2;
+  border-radius: 0.75rem;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
 html {
   background: var(--color-paper);
   scroll-behavior: smooth;
